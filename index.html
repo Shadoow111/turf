@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Les courses du jour, les chances de chaque cheval, et les paris qui valent le coup. Souvent aucun.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<title>Turf</title>
+<script>try{const t=localStorage.getItem("turf.theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="marque" href="#/">Turf</a>
+  <nav aria-label="Pages">
+    <a href="#/">Aujourd'hui</a><a href="#/budget">Budget</a><a href="#/paris">Mes paris</a><a href="#/modele">Modèle</a>
+  </nav>
+</header>
+<div id="etat" class="etat" role="status"></div>
+<main id="contenu" tabindex="-1"></main>
+<footer class="pied">
+  <p>Réservé aux plus de 18 ans. Jouer comporte des risques : endettement, dépendance, isolement. Aide gratuite et anonyme : <a href="https://www.joueurs-info-service.fr/" rel="noopener">Joueurs Info Service</a>, <a href="tel:+33974751313">09 74 75 13 13</a>.</p>
+  <p><button type="button" id="theme" class="lien">Changer de thème</button> <a href="#/reglages">Réglages</a></p>
+</footer>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
