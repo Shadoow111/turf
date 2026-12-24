@@ -12,7 +12,7 @@ async function brancher(page: Page, options: Parameters<typeof donneesDeTest>[0]
 test("affiche le pari à recopier, les courses à éviter et la mention fictif", async ({ page }) => {
   await brancher(page);
   await page.goto("./");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Un pari à jouer");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Un conseil fictif");
   const conseil = page.locator(".conseil");
   await expect(conseil).toContainText("Simple Gagnant");
   await expect(conseil.locator(".tapis")).toHaveText("7");
@@ -42,4 +42,46 @@ test("source en panne : aucun conseil", async ({ page }) => {
   await page.goto("./");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Programme indisponible");
   await expect(page.locator(".conseil")).toHaveCount(0);
+});
+
+const large = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+
+test("capital, mise en euros, pari enregistré puis réglé", async ({ page }) => {
+  await brancher(page);
+  await page.goto("./#/budget");
+  await page.getByLabel(/^Capital de jeu/).fill("500");
+  await page.getByLabel(/^Perte maximale/).fill("50");
+  await page.getByRole("button", { name: "Enregistrer" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Budget du jour : 4");
+  expect(await large(page)).toBe(true);
+  await page.goto("./#/");
+  await page.getByRole("button", { name: "Je l'ai joué" }).click();
+  await expect(page.locator("dialog")).toContainText("Conseil fictif");
+  await page.getByLabel(/^Mise/).fill("4");
+  await page.locator("dialog").getByRole("button", { name: "Enregistrer" }).click();
+  await expect(page.getByRole("button", { name: "Je l'ai joué" })).toHaveCount(0);
+  await page.goto("./#/paris");
+  await expect(page.getByRole("heading", { name: "Paris fictifs" })).toBeVisible();
+  await expect(page.locator("tbody tr")).toContainText("attente");
+  expect(await large(page)).toBe(true);
+  await page.unrouteAll();
+  await brancher(page, { arrivee: [[7], [1], [3]] });
+  await page.evaluate(() => {
+    const l = JSON.parse(localStorage.getItem("turf.paris")!);
+    l[0].depart = Date.now() - 20 * 60_000;
+    localStorage.setItem("turf.paris", JSON.stringify(l));
+  });
+  await page.reload();
+  await expect(page.locator("tbody tr")).toContainText("21,2");
+});
+
+test("page Modèle et Réglages lisibles", async ({ page }) => {
+  await brancher(page);
+  await page.goto("./#/modele");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Le modèle est en test");
+  await expect(page.getByText("3 sur 500")).toBeVisible();
+  await expect(page.getByText("Repère : toujours le favori")).toBeVisible();
+  expect(await large(page)).toBe(true);
+  await page.goto("./#/reglages");
+  await expect(page.getByLabel(/^Adresse/)).toBeVisible();
 });

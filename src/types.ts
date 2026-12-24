@@ -46,5 +46,5 @@ export interface Detail extends CourseResume {
   liste: Partant[];
   evolution: { t: number; cotes: Record<string, number> }[];
   comparaison: Comparaison[];
-  rapports: { pari: string; libelle: string; combinaison: string; rapport: number }[];
+  rapports: { pari: string; libelle: string; combinaison: string; rapport: number; rembourse: boolean }[];
 }

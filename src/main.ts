@@ -3,6 +3,7 @@ import { chargerJour, JOUR_PERIME } from "./donnees";
 import { e, heure } from "./format";
 import { aujourdhui } from "./pages/aujourdhui";
 import { course } from "./pages/course";
+import { ouvrirJoue } from "./pages/joue";
 import type { Jour } from "./types";
 import { autresPages } from "./pages/autres";
 
@@ -43,6 +44,11 @@ async function afficher(deplacer: boolean) {
   }
   if (deplacer) { contenu.focus({ preventScroll: true }); scrollTo(0, 0); }
 }
+
+contenu.addEventListener("click", (ev) => {
+  const b = (ev.target as HTMLElement).closest<HTMLElement>("[data-joue]");
+  if (b && jour) ouvrirJoue(b.dataset.joue!, jour, () => void afficher(false));
+});
 
 const sombre = () => document.documentElement.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 document.querySelector("#theme")!.addEventListener("click", () => {

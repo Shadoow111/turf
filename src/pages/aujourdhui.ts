@@ -44,8 +44,9 @@ export function aujourdhui(el: HTMLElement, jour: Jour | null) {
   const jouer = aVenir.filter((c) => c.conseil.jouer);
   const eviter = aVenir.filter((c) => !c.conseil.jouer);
   const passees = courses.filter((c) => c.depart <= t || c.statut === "COURSE_ANNULEE").reverse();
-  const titre = !courses.length ? "Aucune course au programme" : jouer.length === 1 ? "Un pari à jouer"
-    : jouer.length ? `${jouer.length} courses à jouer` : aVenir.length ? "Rien à jouer pour l'instant" : "La journée est finie";
+  const reel = jour.etat === "valide";
+  const titre = !courses.length ? "Aucune course au programme" : jouer.length === 1 ? (reel ? "Une course à jouer" : "Un conseil fictif")
+    : jouer.length ? `${jouer.length} ${reel ? "courses à jouer" : "conseils fictifs"}` : aVenir.length ? "Rien à jouer pour l'instant" : "La journée est finie";
   const suite = jouer.length || !aVenir.length ? "" :
     `<p>Aucun pari ne vaut son prix sur les ${aVenir.length} courses restantes. La prochaine part à ${heure(aVenir[0]!.depart)}, à ${e(nomPropre(aVenir[0]!.hippodrome))}.</p>`;
   const ouvertes = el.querySelector<HTMLDetailsElement>("#eviter")?.open ?? !jouer.length;

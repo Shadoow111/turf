@@ -113,6 +113,8 @@ tr.np { color: var(--encre-2); text-decoration: line-through; }
 .legende span::before { content: ""; display: inline-block; width: 1.1em; height: 0.5em; margin-right: 0.45em; background: var(--c, var(--pelouse)); vertical-align: 0.1em; }
 .graphe { width: 100%; height: auto; display: block; margin-top: 0.8rem; overflow: visible; }
 .graphe text { fill: var(--encre-2); font-size: 12px; }
+.graphe.courbe text { font-size: 14px; }
+@media (max-width: 600px) { .graphe.courbe text { font-size: 23px; } }
 .faits { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.9rem 1.6rem; margin: 1rem 0; }
 .faits dt { color: var(--encre-2); font-size: 0.88rem; }
 .faits dd { margin: 0; font-weight: 700; font-size: 1.25rem; font-stretch: 88%; }
