@@ -42,7 +42,8 @@ function calibration(c: Backtest["calibration"]): string {
 
 function verdict(b: Backtest): string {
   const [m, bas, haut] = b.logloss.final!.ecart_au_marche;
-  if (haut < 0) return "Sur le passé, le modèle prévoit un peu mieux que le marché. Cela ne suffit pas forcément à couvrir le prélèvement du PMU.";
+  if (haut < 0 && b.logloss.marche_a_la_fin!.valeur < b.logloss.final!.valeur) return "Sur le passé, le modèle prévoit un peu mieux que les cotes de 30 minutes avant, mais moins bien que les cotes au départ. Or on est payé à la cote de départ : ce n'est pas un avantage qui rapporte.";
+  if (haut < 0) return "Sur le passé, le modèle prévoit mieux que le marché. Cela ne suffit pas forcément à couvrir le prélèvement du PMU.";
   if (bas > 0) return "Sur le passé, le modèle prévoit moins bien que le marché.";
   return `Sur le passé, on ne peut pas dire si le modèle prévoit mieux que le marché : l'écart (${m < 0 ? "légèrement favorable" : "légèrement défavorable"}) est trop petit pour ce nombre de courses.`;
 }

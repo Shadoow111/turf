@@ -34,7 +34,7 @@ export function donneesDeTest({ ageCotes = 2, etat = "test" as Jour["etat"], arr
     maj: t, direct: { etat, courses: 120, paris: 3, paris_requis: 500, logloss_modele: 1.91, logloss_marche: 1.92, ecart: tri, rendement: [-0.2, -1, 0.9], courbe: [-1, 3.3, 2.3] },
     fictifs: [{ course: "20990101-R1-C1", fait_a: t, pari: "SIMPLE_GAGNANT", chevaux: [4], proba: 0.2, rapport: 5.3, gain: 5.3 }],
     backtest: { periode: ["2099-01-01", "2099-03-01"], courses: 1500,
-      logloss: { marche: { valeur: 1.92, brier: 0.8, ecart_au_marche: [0, 0, 0] }, final: { valeur: 1.916, brier: 0.8, ecart_au_marche: tri } },
+      logloss: { marche: { valeur: 1.92, brier: 0.8, ecart_au_marche: [0, 0, 0] }, final: { valeur: 1.916, brier: 0.8, ecart_au_marche: tri }, marche_a_la_fin: { valeur: 1.85, brier: 0.78, ecart_au_marche: [-0.1, -0.12, -0.08] } },
       disciplines: { trot: { courses: 700, ecart_au_marche: tri, paris: { n: 0 } } }, benter: {},
       calibration: { modele: [{ annonce: 0.05, observe: 0.06, n: 900 }, { annonce: 0.3, observe: 0.28, n: 200 }], marche: [{ annonce: 0.06, observe: 0.05, n: 900 }] },
       meilleurs_tickets: { TRIO: r }, paris: r, paris_par_type: { SIMPLE_GAGNANT: r }, reperes: { favori: r, hasard: r } } };
