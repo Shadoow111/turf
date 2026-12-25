@@ -36,7 +36,7 @@ async function afficher(deplacer: boolean) {
   }
   bandeau();
   try {
-    if (page === "course") await course(contenu, decodeURIComponent(id));
+    if (page === "course") await course(contenu, decodeURIComponent(id), jour);
     else if (page in autresPages) await autresPages[page]!(contenu, jour);
     else aujourdhui(contenu, jour);
   } catch (err) {

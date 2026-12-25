@@ -17,7 +17,7 @@ test("affiche le pari à recopier, les courses à éviter et la mention fictif",
   await expect(conseil).toContainText("Simple Gagnant");
   await expect(conseil.locator(".tapis")).toHaveText("7");
   await expect(conseil).toContainText("Conseil fictif");
-  await expect(page.getByText("Ne pas jouer : 1 course")).toBeVisible();
+  await expect(page.getByText("Meilleur ticket : Simple Placé, −8 % en moyenne")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -84,4 +84,24 @@ test("page Modèle et Réglages lisibles", async ({ page }) => {
   expect(await large(page)).toBe(true);
   await page.goto("./#/reglages");
   await expect(page.getByLabel(/^Adresse/)).toBeVisible();
+});
+
+test("plusieurs tickets sur une course : total et chance globale", async ({ page }) => {
+  await brancher(page, { deux: true });
+  await page.addInitScript(() => localStorage.setItem("turf.reglages", '{"capital":1000,"perteMax":100,"budgetJour":null}'));
+  await page.goto("./");
+  await expect(page.locator(".bilan")).toContainText("2 tickets à jouer ensemble, 16");
+  await expect(page.locator(".bilan")).toContainText("41 % de chances qu'au moins un soit payé");
+  await expect(page.locator(".ticket")).toHaveCount(2);
+  expect(await large(page)).toBe(true);
+});
+
+test("filtre par hippodrome", async ({ page }) => {
+  await brancher(page);
+  await page.goto("./");
+  await expect(page.locator(".journee li")).toHaveCount(2);
+  await page.getByRole("button", { name: "R2 Cagnes/Mer" }).click();
+  await expect(page.locator(".journee li")).toHaveCount(1);
+  await expect(page.locator(".journee li")).toContainText("décision vers");
+  await expect(page.locator(".conseil")).toHaveCount(1);
 });

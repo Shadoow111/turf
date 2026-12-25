@@ -83,20 +83,58 @@ button.lien { background: none; border: 0; padding: 0; color: var(--pelouse); te
 .perime .ticket { opacity: 0.45; filter: grayscale(1); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; margin-top: 0.9rem; }
 
+.bilan { background: var(--fond-2); padding: 0.6rem 0.8rem; max-width: none; }
+.ticket + .actions + .ticket, .ticket + .discret + .ticket { border-top: 1px dashed var(--trait); padding-top: 0.9rem; }
+
+.ouverture { display: grid; grid-template-columns: 1fr auto; gap: 1rem 2.5rem; align-items: end; }
+.prochain { display: grid; color: inherit; text-decoration: none; border-left: 4px solid var(--pelouse); padding: 0.2rem 0 0.2rem 1rem; }
+.prochain span { color: var(--encre-2); font-size: 0.92rem; }
+.prochain strong { font-size: 1.7rem; font-weight: 800; font-stretch: 80%; line-height: 1.15; }
+.prochain:hover strong { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.filtres { display: flex; gap: 0.5rem; margin: 1.8rem 0 -1rem; overflow-x: auto; padding: 4px; scrollbar-width: thin; }
+.filtres button { font: inherit; font-size: 0.95rem; white-space: nowrap; min-height: 44px; padding: 0 0.95rem; cursor: pointer; color: var(--encre); background: transparent; border: 1.5px solid var(--trait); border-radius: 4px; }
+.filtres button[aria-pressed="true"] { background: var(--encre); color: var(--fond); border-color: var(--encre); font-weight: 650; }
+
 /* Ligne du temps des départs */
 .journee { list-style: none; margin: 0.8rem 0 0; padding: 0; }
 .journee > li { border-top: 1px solid var(--trait); }
-.journee a { display: grid; grid-template-columns: 3.6rem 3.9rem 1fr auto; gap: 0 0.7rem; align-items: baseline; padding: 0.62rem 0; color: inherit; text-decoration: none; }
-.journee a:hover .nom { text-decoration: underline; }
-.journee .h { font-weight: 700; }
-.journee .rc { color: var(--encre-2); }
-.journee .nom { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.journee .fin { text-align: right; display: flex; gap: 0.25rem; align-items: center; }
-.journee .raison { grid-column: 3 / -1; color: var(--encre-2); font-size: 0.88rem; }
-.journee .passee .h, .journee .passee .nom { color: var(--encre-2); font-weight: 400; }
-.journee .fin .tapis { font-size: 0.86rem; }
-.maintenant { display: flex; align-items: center; gap: 0.6rem; color: var(--recul); font-weight: 700; font-size: 0.9rem; padding: 0.15rem 0; }
-.maintenant::after { content: ""; flex: 1; height: 2px; background: currentColor; }
+.journee a { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto auto; gap: 0.15rem 1.3rem; align-items: center; padding: 0.7rem 0; color: inherit; text-decoration: none; }
+.journee a:hover { background: var(--fond-2); }
+.journee .h { font-weight: 800; font-stretch: 80%; font-size: 1.2rem; }
+.journee .fin { grid-column: 4; grid-row: 1; min-width: 9.5rem; text-align: right; }
+.journee .chevaux { grid-column: 3; grid-row: 1; display: flex; gap: 0.8rem; font-size: 0.92rem; }
+.journee .chevaux > span:not(.tapis) { display: inline-flex; align-items: center; gap: 0.3rem; }
+.journee .raison { grid-column: 2 / -1; color: var(--encre-2); font-size: 0.9rem; }
+.journee .passee .h { color: var(--encre-2); font-weight: 600; }
+.sous { display: block; }
+.verdict { color: var(--encre-2); font-size: 0.92rem; }
+.verdict.non { font-weight: 650; }
+.verdict.oui { color: var(--pelouse); font-weight: 750; }
+
+/* Page d'une course */
+.reunion { margin: 0 0 1.2rem; gap: 0.3rem; overflow-x: auto; width: auto; justify-content: flex-start; padding: 3px; }
+.reunion a { padding: 0.6rem 0.75rem; border: 0; border-radius: 4px; white-space: nowrap; min-height: 44px; }
+.reunion a:first-child { color: var(--pelouse); text-decoration: underline; padding-left: 0; margin-right: 0.6rem; }
+.reunion a[aria-current] { background: var(--encre); color: var(--fond); }
+.decision { border-left: 4px solid var(--trait); padding: 0.2rem 0 0.2rem 1rem; margin-top: 1.2rem; }
+.partants { list-style: none; margin: 0.8rem 0 0; padding: 0; }
+.partants li { display: grid; grid-template-columns: auto minmax(0, 1.1fr) 5rem minmax(0, 1.3fr); gap: 0.3rem 1rem; align-items: center; padding: 0.65rem 0; border-top: 1px solid var(--trait); }
+.partants .tapis { font-size: 1.25rem; }
+.partants .cote { text-align: right; font-weight: 650; white-space: nowrap; }
+.partants .cote small { font-weight: 400; color: var(--encre-2); }
+.partants .place { color: var(--pelouse); font-weight: 750; }
+.partants .np { color: var(--encre-2); }
+.partants .np strong { text-decoration: line-through; font-weight: 400; }
+.partants .np .cote { font-weight: 400; grid-column: 3 / -1; }
+.chance .piste { display: block; position: relative; height: 0.75rem; background: var(--fond-2); }
+.chance i { display: block; height: 100%; background: var(--pelouse); }
+.chance i.m { background: var(--marche); }
+.chance b { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; background: var(--marche); outline: 1.5px solid var(--fond); }
+.chance .val { font-size: 0.95rem; }
+.legende .repere::before { width: 3px; height: 1em; background: var(--marche); vertical-align: -0.15em; }
+td.plus { color: var(--pelouse); font-weight: 700; }
+td.moins { color: var(--recul); }
 details > summary { cursor: pointer; padding: 0.7rem 0; font-weight: 650; }
 
 .table { overflow-x: auto; margin-top: 0.8rem; }
@@ -104,11 +142,6 @@ table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 th { text-align: left; font-weight: 600; color: var(--encre-2); font-size: 0.86rem; vertical-align: bottom; }
 th, td { padding: 0.5rem 0.7rem 0.5rem 0; border-bottom: 1px solid var(--trait); }
 td.n, th.n { text-align: right; white-space: nowrap; }
-tr.np { color: var(--encre-2); text-decoration: line-through; }
-.sans-modele .mod { display: none; }
-.barres { display: grid; gap: 3px; min-width: 6rem; }
-.barres i { display: block; height: 7px; background: var(--pelouse); }
-.barres i.m { background: var(--marche); }
 .legende { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; font-size: 0.9rem; margin-top: 0.7rem; }
 .legende span::before { content: ""; display: inline-block; width: 1.1em; height: 0.5em; margin-right: 0.45em; background: var(--c, var(--pelouse)); vertical-align: 0.1em; }
 .graphe { width: 100%; height: auto; display: block; margin-top: 0.8rem; overflow: visible; }
@@ -126,10 +159,20 @@ input, select { font: inherit; font-variant-numeric: tabular-nums; color: inheri
 dialog { background: var(--fond); color: var(--encre); border: 1.5px solid var(--encre-2); border-radius: 6px; padding: 1.3rem; width: min(28rem, calc(100vw - 2rem)); }
 dialog::backdrop { background: rgb(10 25 18 / 0.55); }
 
-@media (max-width: 34rem) {
+@media (max-width: 42rem) {
+  .ouverture { grid-template-columns: 1fr; }
+  .journee a { grid-template-columns: 3.1rem minmax(0, 1fr) auto; gap: 0.35rem 0.7rem; }
+  .journee .fin { grid-column: 3; min-width: 0; }
+  .journee .chevaux { grid-column: 2 / -1; grid-row: 2; }
+  .partants li { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .partants .np .cote { grid-column: 3; }
+  .chance { grid-column: 2 / -1; }
+  /* Navigation sous le pouce */
+  body { padding-bottom: calc(3.6rem + env(safe-area-inset-bottom)); }
   .tete { padding-top: 0.7rem; }
-  nav { margin-left: 0; width: 100%; justify-content: space-between; gap: 0.4rem; }
-  .journee a { grid-template-columns: 3.1rem 3.4rem 1fr auto; gap: 0 0.5rem; }
+  .tete nav { position: fixed; z-index: 4; inset: auto 0 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--fond); border-top: 1px solid var(--trait); padding-bottom: env(safe-area-inset-bottom); }
+  .tete nav a { text-align: center; padding: 1rem 0; border-bottom: 0; border-top: 3px solid transparent; margin-top: -1px; font-size: 0.95rem; }
+  .tete nav a[aria-current] { border-color: var(--pelouse); }
   .cache-petit { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

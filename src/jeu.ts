@@ -90,6 +90,12 @@ export function miseAffichee(t: Ticket, c: CourseResume, jour: Jour): { texte: s
   return { texte: euros(m), note: part };
 }
 
+/** Somme des mises conseillées d'une course, ou null si on ne peut pas la dire en euros. */
+export function totalCourse(c: CourseResume, jour: Jour): number | null {
+  const rep = repartir(jour, reglages(), paris(), Date.now());
+  return rep.bloque ? null : c.conseil.tickets.reduce((s, t) => s + (rep.mises.get(cleTicket(c.id, t)) ?? 0), 0);
+}
+
 export const boutonJoue = (c: CourseResume, t: Ticket) =>
   paris().some((p) => `${p.course}|${p.pari}|${p.chevaux.join("-")}` === cleTicket(c.id, t)) ? "" :
   `<div class="actions"><button type="button" class="bouton second" data-joue="${e(cleTicket(c.id, t))}">Je l'ai joué</button></div>`;

@@ -10,6 +10,7 @@ export interface Ticket {
   rapport: number; // rapport attendu pour 1 €
   esperance: number; // gain moyen par euro, mise déduite
   esperance_basse: number;
+  au_moins_un?: number; // chance qu'au moins un ticket de la course soit payé
 }
 
 export interface Conseil {
@@ -23,6 +24,8 @@ export interface CourseResume {
   id: string; r: number; c: number; hippodrome: string; pays: string; nom: string;
   depart: number; discipline: string; distance: number | null; partants: number; statut: string;
   arrivee: number[][] | null; cotes_a: number | null; conseil: Conseil;
+  tete?: { num: number; nom: string; p: number }[];
+  meilleur?: { pari: string; esperance: number } | null;
 }
 
 export interface Jour {
